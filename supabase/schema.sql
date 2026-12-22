@@ -139,9 +139,17 @@ create policy product_images_all on public.product_images
   for all using (public.is_admin()) with check (public.is_admin());
 
 -- ---------------------------------------------------------------------------
--- 6. Seed admin profile
+-- 6. Seed admin profile (must create auth user first)
 -- ---------------------------------------------------------------------------
-insert into public.profiles (id, role)
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM auth.users WHERE id = '900774f6-db24-4097-8e11-28c75481848a') THEN
+    INSERT INTO auth.users (id, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+    VALUES ('900774f6-db24-4097-8e11-28c75481848a', 'admin@akhawayn.com', crypt('SupabaseSghiri2002', gen_salt('bf')), NOW(), NOW(), NOW());
+  END IF;
+END $$;
+
+INSERT INTO public.profiles (id, role)
 values ('900774f6-db24-4097-8e11-28c75481848a', 'admin')
 on conflict (id) do update set role = 'admin';
 
