@@ -53,7 +53,7 @@ export function HomeHero() {
           className="reveal mt-12 lg:mt-16"
           style={{ animationDelay: "0.16s" }}
         >
-          <div className="relative mx-auto max-w-6xl">
+          <div className="relative mx-auto max-w-2xl">
             <div
               aria-hidden
               className="absolute -inset-3 -z-10 rounded-[3rem] bg-secondary/50 sm:-inset-5"

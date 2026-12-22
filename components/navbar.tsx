@@ -70,17 +70,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          {store.whatsapp ? (
-            <a
-              href={`https://wa.me/${store.whatsapp.replace(/\D/g, "")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="تواصل عبر واتساب"
-              className="hidden items-center justify-center rounded-full bg-[#25D366]/10 p-2 text-[#25D366] transition-colors hover:bg-[#25D366]/20 md:inline-flex"
-            >
-              <WhatsAppIcon className="size-5" />
-            </a>
-          ) : null}
+          
           <ThemeToggle />
           <div className="md:hidden">
             <Sheet>

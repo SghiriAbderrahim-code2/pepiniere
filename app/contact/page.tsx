@@ -131,9 +131,7 @@ export default function ContactPage() {
         </p>
       )}
 
-      <div className="mt-10 flex justify-center">
-        <WhatsAppButton label="راسلنا على واتساب" className="hover-scale" />
-      </div>
+     
     </Container>
   );
 }
